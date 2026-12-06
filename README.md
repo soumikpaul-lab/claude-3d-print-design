@@ -80,6 +80,12 @@ mkdir -p ~/print3d/fonts && curl -sSL -o ~/print3d/fonts/Montserrat-Bold.ttf \
 python plugins/3d-print-design/skills/print-design/examples/tapered_planter.py --mark "Your Mark"
 ```
 
+## Maintainers
+
+| Name | GitHub | Role |
+|---|---|---|
+| Soumik Paul | [@soumikpaul-lab](https://github.com/soumikpaul-lab) | Creator and maintainer |
+
 ## Contributing
 
 Printed something and learned a lesson? A tolerance that was too tight, a printer profile we're missing, a slicer trick? That's exactly what this repo wants. See [CONTRIBUTING.md](CONTRIBUTING.md). All changes go through pull requests, and `main` is protected.
