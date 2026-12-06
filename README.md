@@ -8,7 +8,7 @@ A community [Claude](https://claude.ai) plugin that turns an idea, a napkin sket
 
 ## Why this exists
 
-Ask most AI tools for a 3D model and you get code written blind: the model is never rendered, never measured and never checked, and it shows on the print bed. This plugin enforces a designer's workflow instead:
+Ask a general-purpose AI chatbot to model a functional part and you usually get code written blind: the model is never rendered, never measured and never checked, and it shows on the print bed. This plugin enforces a designer's workflow instead:
 
 1. **Spec first.** A dimension table in mm with every assumption marked, before any code is written.
 2. **Blockout, then detail.** Claude renders the model at each stage, checks it against your reference, fixes it, and only then asks for your OK.
@@ -79,6 +79,24 @@ mkdir -p ~/print3d/fonts && curl -sSL -o ~/print3d/fonts/Montserrat-Bold.ttf \
   https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Bold.ttf
 python plugins/3d-print-design/skills/print-design/examples/tapered_planter.py --mark "Your Mark"
 ```
+
+## Standing on the shoulders of giants
+
+This plugin is a humble attempt at using AI to build 3D models. It isn't a replacement for the tools that got there first, and it owes a lot to them:
+
+- **[MakerWorld](https://makerworld.com)** by Bambu Lab, home to a huge library of community designs. Its [MakerLab](https://makerworld.com/en/makerlab) puts AI tools such as Image-to-3D and PrintMon Maker one click away from the slicer.
+- **[Meshy](https://www.meshy.ai)**, whose text-to-3D and image-to-3D models turn a prompt or a photo into a textured model in about a minute, and now power Image-to-3D inside MakerLab too.
+- **[Tripo](https://www.tripo3d.ai)** and **[Hunyuan3D](https://github.com/Tencent-Hunyuan/Hunyuan3D-2)**, image-to-3D generators that handle organic shapes far better than code ever will.
+- **The open-source projects underneath:** [Blender](https://www.blender.org), [trimesh](https://github.com/mikedh/trimesh), [manifold3d](https://github.com/elalish/manifold), [build123d](https://github.com/gumyr/build123d) and the [Montserrat](https://github.com/JulietaUla/Montserrat) font.
+- **Every designer** who shares models on MakerWorld, Printables and Thingiverse.
+
+Generative tools sculpt; this plugin tries to engineer. If you want a dragon, use them. If you want a planter with a 2.4 mm wall and a drainage hole that lines up with your saucer, code-first modeling earns its keep. They work well together: for organic subjects, the skill recommends an image-to-3D generator and then builds the functional base, label and checks around that mesh.
+
+## Maintainers
+
+| Name | GitHub | Role |
+|---|---|---|
+| Soumik Paul | [@soumikpaul-lab](https://github.com/soumikpaul-lab) | Creator and maintainer |
 
 ## Contributing
 
