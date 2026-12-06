@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in the helpers or the plugin is broken
+labels: ["bug"]
+body:
+  - type: textarea
+    id: bug
+    attributes:
+      label: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Prompt, script, or command. Include the error output.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Claude Code 2.x / claude.ai, Python 3.12, bpy 4.x"

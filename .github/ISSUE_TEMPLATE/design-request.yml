@@ -1,0 +1,17 @@
+name: Design request
+description: A kind of design the skill handles badly
+labels: ["design-request"]
+body:
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What did you ask for?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What came out, and what was wrong with it?
+      description: Attach the contact sheet if you have it.
+    validations:
+      required: true

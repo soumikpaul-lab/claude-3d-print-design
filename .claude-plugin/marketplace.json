@@ -1,0 +1,15 @@
+{
+  "name": "claude-3d-print-design",
+  "description": "Community plugins for designing and tuning 3D prints with Claude",
+  "owner": {
+    "name": "Soumik Paul",
+    "url": "https://github.com/soumikpaul-lab"
+  },
+  "plugins": [
+    {
+      "name": "3d-print-design",
+      "source": "./plugins/3d-print-design",
+      "description": "Idea, sketch or photo to print-ready STL/3MF, rendered and checked before you ever see it"
+    }
+  ]
+}

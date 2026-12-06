@@ -1,0 +1,46 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manifests are valid JSON with required fields
+        run: |
+          python - <<'PY'
+          import json, sys
+          m = json.load(open(".claude-plugin/marketplace.json"))
+          for k in ("name", "owner", "plugins"):
+              assert k in m, f"marketplace.json missing {k}"
+          for p in m["plugins"]:
+              pj = json.load(open(p["source"] + "/.claude-plugin/plugin.json"))
+              assert pj["name"] == p["name"], f"name mismatch: {pj['name']} != {p['name']}"
+          print("manifests OK")
+          PY
+      - name: Skill frontmatter
+        run: |
+          python - <<'PY'
+          import re, glob
+          for f in glob.glob("plugins/*/skills/*/SKILL.md"):
+              t = open(f).read()
+              fm = re.match(r"^---\n(.*?)\n---", t, re.S)
+              assert fm, f"{f}: no frontmatter"
+              name = re.search(r"^name:\s*(\S+)", fm.group(1), re.M)
+              desc = re.search(r"^description:\s*(.+)", fm.group(1), re.M)
+              assert name and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name.group(1)), f"{f}: bad name"
+              assert desc and len(desc.group(1)) <= 1024, f"{f}: bad description"
+              print(f"{f} OK")
+          PY
+      - name: Python compiles
+        run: python -m compileall -q plugins

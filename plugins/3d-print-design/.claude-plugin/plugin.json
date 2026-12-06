@@ -1,0 +1,13 @@
+{
+  "name": "3d-print-design",
+  "version": "1.0.0",
+  "description": "Design print-ready STL/3MF files for FDM 3D printers from an idea, sketch or photo, with rendered self-review, printability checks and an optional maker's-mark label; tune Bambu Studio / OrcaSlicer settings for time and filament.",
+  "author": {
+    "name": "Soumik Paul",
+    "url": "https://github.com/soumikpaul-lab"
+  },
+  "homepage": "https://github.com/soumikpaul-lab/claude-3d-print-design",
+  "repository": "https://github.com/soumikpaul-lab/claude-3d-print-design",
+  "license": "MIT",
+  "keywords": ["3d-printing", "stl", "3mf", "blender", "bambu-lab", "orcaslicer", "cad", "maker"]
+}

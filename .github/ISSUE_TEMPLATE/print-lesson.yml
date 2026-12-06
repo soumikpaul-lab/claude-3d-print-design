@@ -1,0 +1,27 @@
+name: Print lesson
+description: A print failed (or succeeded surprisingly) because of a rule in the skill
+labels: ["print-lesson"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Warping, too-tight fit, illegible text, needed supports... Photos help a lot.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Printer, nozzle, material
+      placeholder: Bambu A1, 0.4 mm, PETG
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Which rule should change, and to what?
+      placeholder: "Section 4.4: hinge clearance 0.3 mm was too tight in PETG; 0.4 mm worked"
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt you gave Claude (optional)
